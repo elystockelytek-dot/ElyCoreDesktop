@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Configuración de ElyStock</title>
+
+</head>
+
+<body>
+  <div class="settings-app">
+
+    <!-- BARRA LATERAL -->
+    <aside class="settings-sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">
+          E
+        </div>
+
+        <div class="brand-text">
+          <strong>ElyStock</strong>
+          <span>Desktop</span>
+        </div>
+      </div>
+
+      <nav
+        class="settings-navigation"
+        aria-label="Secciones de configuración"
+      >
+        <button
+          class="navigation-item active"
+          type="button"
+          data-page="printer"
+        >
+          <span class="navigation-icon">
+            🖨️
+          </span>
+
+          <span class="navigation-content">
+            <strong>Impresión</strong>
+            <small>Impresoras y tickets</small>
+          </span>
+        </button>
+
+        <button
+          class="navigation-item"
+          type="button"
+          data-page="documents"
+        >
+          <span class="navigation-icon">
+            📄
+          </span>
+
+          <span class="navigation-content">
+            <strong>Documentos</strong>
+            <small>Tickets, notas y formatos</small>
+          </span>
+        </button>
+
+        <button
+          class="navigation-item"
+          type="button"
+          data-page="scanner"
+        >
+          <span class="navigation-icon">
+            🔍
+          </span>
+
+          <span class="navigation-content">
+            <strong>Escáner</strong>
+            <small>Lector de códigos</small>
+          </span>
+        </button>
+
+        <button
+          class="navigation-item"
+          type="button"
+          data-page="system"
+        >
+          <span class="navigation-icon">
+            ⚙️
+          </span>
+
+          <span class="navigation-content">
+            <strong>Sistema</strong>
+            <small>Aplicación y diagnóstico</small>
+          </span>
+        </button>
+
+        <button
+          class="navigation-item"
+          type="button"
+          data-page="about"
+        >
+          <span class="navigation-icon">
+            ℹ️
+          </span>
+
+          <span class="navigation-content">
+            <strong>Acerca de</strong>
+            <small>Información de ElyStock</small>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>ElyStock Desktop</span>
+        <small>Configuración del sistema</small>
+      </div>
+
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="settings-main">
+
+      <header class="content-header">
+        <div>
+          <span class="content-eyebrow">
+            CONFIGURACIÓN
+          </span>
+
+          <h1 id="page-title">
+            Impresión
+          </h1>
+
+          <p id="page-description">
+            Configura la impresora utilizada para
+            tickets y documentos de venta.
+          </p>
+        </div>
+
+        <div class="content-header-status">
+          <span class="status-dot"></span>
+          Sistema activo
+        </div>
+      </header>
+
+      <div
+        id="global-message"
+        class="global-message"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <section class="settings-content">
+
+        <!-- PÁGINA: IMPRESIÓN -->
+        <article
+          id="page-printer"
+          class="settings-page active"
+          data-page-content="printer"
+        >
+          <div class="page-grid">
+
+            <section class="settings-card card-wide">
+              <div class="card-header">
+                <div class="card-icon">
+                  🖨️
+                </div>
+
+                <div>
+                  <h2>Impresora de tickets</h2>
+
+                  <p>
+                    Selecciona la impresora instalada
+                    que utilizará ElyStock.
+                  </p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="printer-select">
+                  Impresora
+                </label>
+
+                <div class="input-action-row">
+                  <select id="printer-select">
+                    <option value="">
+                      Selecciona una impresora
+                    </option>
+                  </select>
+
+                  <button
+                    id="refresh-printers-button"
+                    class="button button-secondary"
+                    type="button"
+                  >
+                    Actualizar
+                  </button>
+                </div>
+
+                <small id="printer-description">
+                  Se mostrarán las impresoras instaladas
+                  en Windows.
+                </small>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-description">
+                  <strong>Impresión silenciosa</strong>
+
+                  <span>
+                    Imprime directamente sin mostrar
+                    el diálogo de Windows.
+                  </span>
+                </div>
+
+                <label class="switch">
+                  <input
+                    id="silent-checkbox"
+                    type="checkbox"
+                  >
+
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </section>
+
+            <section class="settings-card">
+              <div class="card-header compact">
+                <div class="card-icon">
+                  🧾
+                </div>
+
+                <div>
+                  <h2>Prueba de impresión</h2>
+
+                  <p>
+                    Comprueba la conexión con la
+                    impresora seleccionada.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                id="test-printer-button"
+                class="button button-secondary button-full"
+                type="button"
+              >
+                Imprimir página de prueba
+              </button>
+            </section>
+
+            <section class="settings-card">
+              <div class="card-header compact">
+                <div class="card-icon">
+                  ✅
+                </div>
+
+                <div>
+                  <h2>Estado</h2>
+
+                  <p id="printer-status-text">
+                    Sin verificar
+                  </p>
+                </div>
+              </div>
+
+              <div class="status-summary">
+                <span class="status-indicator neutral"></span>
+
+                <span>
+                  La impresora todavía no ha sido
+                  comprobada.
+                </span>
+              </div>
+            </section>
+
+          </div>
+        </article>
+
+        <!-- PÁGINA: DOCUMENTOS -->
+        <article
+        id="page-documents"
+        class="settings-page"
+        data-page-content="documents"
+        >
+        <div class="documents-page">
+
+            <section class="settings-card documents-card">
+            <div class="documents-section-header">
+                <div class="card-header compact">
+                <div class="card-icon">
+                    📄
+                </div>
+
+                <div>
+                    <h2>Documentos configurados</h2>
+
+                    <p>
+                    Documentos que ElyStock puede reconocer
+                    y abrir desde AppSheet.
+                    </p>
+                </div>
+                </div>
+
+                <button
+                id="add-document-button"
+                class="button button-primary"
+                type="button"
+                >
+                + Agregar documento
+                </button>
+            </div>
+
+            <div
+                id="documents-list"
+                class="documents-list"
+                aria-live="polite"
+            >
+                <div class="documents-loading">
+                Cargando documentos...
+                </div>
+            </div>
+            </section>
+
+        </div>
+        </article>
+
+        <!-- PÁGINA: ESCÁNER -->
+        <article
+          id="page-scanner"
+          class="settings-page"
+          data-page-content="scanner"
+        > <div class="page-grid">
+          <section class="settings-card card-wide">
+
+              <div class="card-header">
+                  <div class="card-icon">
+                      🔍
+                  </div>
+
+                  <div>
+                      <h2>Configuración del escáner</h2>
+
+                      <p>
+                          Configura el campo donde ElyStock
+                          mantendrá el foco para recibir
+                          los códigos del lector.
+                      </p>
+                  </div>
+              </div>
+
+              <div class="form-group">
+
+                  <label for="scanner-input-selector">
+                      Selector del campo
+                  </label>
+
+                  <input
+                      id="scanner-input-selector"
+                      type="text"
+                  >
+
+                  <small>
+                      Selector CSS del campo de captura.
+                  </small>
+
+              </div>
+
+              <div class="form-group scanner-interval-group">
+
+                  <label for="scanner-focus-interval">
+                      Intervalo de recuperación (ms)
+                  </label>
+
+                  <input
+                      id="scanner-focus-interval"
+                      type="number"
+                      min="100"
+                      max="5000"
+                  >
+
+                  <small>
+                      Tiempo entre cada intento de recuperar el foco.
+                  </small>
+
+              </div>
+
+          </section>
+
+          <section class="settings-card">
+
+              <div class="card-header compact">
+
+                  <div class="card-icon">
+                      🧪
+                  </div>
+
+                  <div>
+
+                      <h2>
+                          Prueba del lector
+                      </h2>
+
+                      <p>
+                          Escanea un código para comprobar
+                          que Windows lo recibe.
+                      </p>
+
+                  </div>
+
+              </div>
+
+              <div class="form-group">
+
+                  <label for="scanner-test">
+
+                      Escanee un código
+
+                  </label>
+
+                  <input
+                      id="scanner-test"
+                      type="text"
+                      autocomplete="off"
+                  >
+
+              </div>
+
+          </section>
+          </div>
+        </article>
+
+        <!-- PÁGINA: SISTEMA -->
+        <article
+          id="page-system"
+          class="settings-page"
+          data-page-content="system"
+        >
+          <div class="page-grid">
+
+            <section class="settings-card card-wide">
+
+              <div class="card-header">
+                <div class="card-icon">
+                  🔍
+                </div>
+
+                <div>
+                  <h2>Zoom de la aplicación</h2>
+
+                  <p>
+                    Ajusta el tamaño del contenido de AppSheet
+                    para adaptarlo a la resolución de tu pantalla.
+                  </p>
+                </div>
+              </div>
+
+              <div class="form-group">
+
+                <label for="zoom-percent">
+                  Nivel de zoom
+                </label>
+
+                <div class="input-action-row">
+
+                  <input
+                    id="zoom-percent"
+                    type="range"
+                    min="50"
+                    max="150"
+                    step="5"
+                    value="100"
+                  >
+
+                  <strong id="zoom-percent-value">
+                    100%
+                  </strong>
+
+                </div>
+
+                <small>
+                  Puedes ajustar el zoom desde 50% hasta 150%.
+                  El cambio se guardará al presionar Guardar cambios.
+                </small>
+
+              </div>
+
+            </section>
+
+          </div>
+        </article>
+
+        <!-- PÁGINA: ACERCA DE -->
+        <article
+          id="page-about"
+          class="settings-page"
+          data-page-content="about"
+        >
+          <section class="about-card">
+            <div class="about-logo">
+              E
+            </div>
+
+            <h2>ElyStock Desktop</h2>
+
+            <p>
+              Aplicación de escritorio para la gestión
+              de ventas, documentos, impresión y
+              captura mediante lector de códigos.
+            </p>
+
+            <div class="about-details">
+              <div>
+                <span>Producto</span>
+                <strong>ElyStock Desktop</strong>
+              </div>
+
+              <div>
+                <span>Desarrollado por</span>
+                <strong>Ing. Hugo Ojeda</strong>
+              </div>
+            </div>
+          </section>
+        </article>
+
+      </section>
+
+      <footer class="settings-footer">
+        <span id="save-status">
+          Sin cambios pendientes
+        </span>
+
+        <div class="footer-actions">
+          <button
+            id="cancel-button"
+            class="button button-secondary"
+            type="button"
+          >
+            Cancelar
+          </button>
+
+          <button
+            id="save-button"
+            class="button button-primary"
+            type="button"
+          >
+            Guardar cambios
+          </button>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <div
+  id="document-modal"
+  class="modal-overlay"
+  aria-hidden="true"
+  >
+    <div
+      class="modal-dialog document-modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="document-modal-title"
+    >
+      <div class="modal-header">
+        <div>
+          <h2 id="document-modal-title">
+            Agregar documento
+          </h2>
+
+          <p>
+            Configura los datos generales y el tamaño de la ventana.
+          </p>
+        </div>
+
+        <button
+          id="document-modal-close-button"
+          class="modal-close-button"
+          type="button"
+          aria-label="Cerrar"
+        >
+          ×
+        </button>
+      </div>
+
+      <form id="document-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field form-field-full">
+              <label for="document-title">
+                Título
+              </label>
+
+              <input
+                id="document-title"
+                name="title"
+                type="text"
+                maxlength="80"
+                autocomplete="off"
+                required
+              />
+
+              <span class="form-help">
+                Nombre que aparecerá en el Centro de Configuración.
+              </span>
+            </div>
+
+            <div class="form-field">
+              <label for="document-id">
+                ID
+              </label>
+
+              <input
+                id="document-id"
+                name="id"
+                type="text"
+                maxlength="60"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+
+              <span class="form-help">
+                Ejemplo: sale-ticket
+              </span>
+
+              <div
+                id="document-form-message"
+                class="form-message"
+                role="alert"
+                aria-live="polite"
+              ></div>
+            </div>
+
+            <div class="form-field">
+              <label for="document-type">
+                Tipo
+              </label>
+
+              <select
+                id="document-type"
+                name="type"
+                required
+              >
+                <option value="html">
+                  HTML
+                </option>
+
+                <option value="pdf">
+                  PDF
+                </option>
+              </select>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label for="document-loading-text">
+                Texto de carga
+              </label>
+
+              <input
+                id="document-loading-text"
+                name="loadingText"
+                type="text"
+                maxlength="120"
+                autocomplete="off"
+                required
+              />
+
+              <span class="form-help">
+                Mensaje mostrado mientras el documento se está preparando.
+              </span>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label for="document-url-prefix">
+                Prefijo URL
+              </label>
+
+              <input
+                id="document-url-prefix"
+                name="urlPrefix"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-header">
+              <h3>
+                Configuración de ventana
+              </h3>
+
+              <p>
+                Define las dimensiones utilizadas al abrir el documento.
+              </p>
+            </div>
+
+            <div class="form-grid window-settings-grid">
+              <div class="form-field">
+                <label for="document-width">
+                  Ancho
+                </label>
+
+                <div class="number-input-wrapper">
+                  <input
+                    id="document-width"
+                    name="width"
+                    type="number"
+                    min="240"
+                    max="1920"
+                    step="1"
+                    value="360"
+                    required
+                  />
+
+                  <span>px</span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="document-initial-height">
+                  Alto inicial
+                </label>
+
+                <div class="number-input-wrapper">
+                  <input
+                    id="document-initial-height"
+                    name="initialHeight"
+                    type="number"
+                    min="200"
+                    max="1600"
+                    step="1"
+                    value="500"
+                    required
+                  />
+
+                  <span>px</span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="document-min-height">
+                  Alto mínimo
+                </label>
+
+                <div class="number-input-wrapper">
+                  <input
+                    id="document-min-height"
+                    name="minHeight"
+                    type="number"
+                    min="200"
+                    max="1600"
+                    step="1"
+                    value="320"
+                    required
+                  />
+
+                  <span>px</span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="document-max-height">
+                  Alto máximo
+                </label>
+
+                <div class="number-input-wrapper">
+                  <input
+                    id="document-max-height"
+                    name="maxHeight"
+                    type="number"
+                    min="200"
+                    max="2400"
+                    step="1"
+                    value="900"
+                    required
+                  />
+
+                  <span>px</span>
+                </div>
+              </div>
+            </div>
+
+            <label class="checkbox-field">
+              <input
+                id="document-resizable"
+                name="resizable"
+                type="checkbox"
+              />
+
+              <span>
+                Permitir que la ventana cambie de tamaño
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            id="document-modal-cancel-button"
+            class="button button-secondary"
+            type="button"
+          >
+            Cancelar
+          </button>
+
+          <button
+            id="document-modal-submit-button"
+            class="button button-primary"
+            type="submit"
+          >
+            Agregar documento
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
