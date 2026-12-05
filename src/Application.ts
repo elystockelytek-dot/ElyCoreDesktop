@@ -5,6 +5,7 @@ import { logger } from "./services/LoggerService";
 import { NavigationService } from "./services/NavigationService";
 import { PrinterService } from "./services/PrinterService";
 import { ScannerService } from "./services/ScannerService";
+import { UpdateService } from "./services/UpdateService";
 
 import { DocumentWindow } from "./windows/DocumentWindow";
 import { MainWindow } from "./windows/MainWindow";
@@ -25,6 +26,7 @@ export class Application {
   private printerService: PrinterService | null = null;
   private documentManager: DocumentManager | null = null;
   private settingsWindow: SettingsWindow | null = null;
+  private updateService: UpdateService | null = null;
 
   public start(): void {
     logger.info(
@@ -35,6 +37,9 @@ export class Application {
     this.configService = new ConfigService();
 
     const config = this.configService.getConfig();
+
+    this.updateService = new UpdateService();
+    this.updateService.start();
 
     logger.info(
       "ConfigService",
@@ -281,6 +286,7 @@ export class Application {
 
   private stopServices(): void {
     this.scannerService?.stop();
+    this.updateService?.stop();
     this.splashWindow?.close();
   }
 }
