@@ -1,7 +1,7 @@
 {
   "name": "elycore-desktop",
   "productName": "ElyCore Desktop",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Contenedor de escritorio configurable para aplicaciones AppSheet",
   "main": ".webpack/main",
   "private": true,
